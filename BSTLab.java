@@ -21,6 +21,19 @@ public class BSTLab {
         System.out.println("   expected: " + expected + (same ? "   OK" : "   <-- not yet"));
     }
 
+    // Runs a traversal and returns what it printed on the screen.
+    static String printed(Runnable traversal) {
+        java.io.PrintStream screen = System.out;
+        java.io.ByteArrayOutputStream captured = new java.io.ByteArrayOutputStream();
+        System.setOut(new java.io.PrintStream(captured));
+        try {
+            traversal.run();
+        } finally {
+            System.setOut(screen);
+        }
+        return captured.toString().trim();
+    }
+
     static IntBST build(int[] values) {
         IntBST t = new IntBST();
         for (int i = 0; i < values.length; i++) {
@@ -56,18 +69,18 @@ public class BSTLab {
         IntBST empty = new IntBST();
 
         System.out.println("== Given: insert and preOrder ==");
-        check("worksheet tree, preOrder()", w.preOrder(), "45 25 15 35 30 65 55 75");
-        check("board tree, preOrder()", b.preOrder(), "50 25 17 5 21 32 100 105");
+        check("worksheet tree, preOrder()", printed(() -> w.preOrder()), "45 25 15 35 30 65 55 75");
+        check("board tree, preOrder()", printed(() -> b.preOrder()), "50 25 17 5 21 32 100 105");
 
         System.out.println();
         System.out.println("== Step 1: inOrder ==");
-        check("worksheet tree, inOrder()", w.inOrder(), "15 25 30 35 45 55 65 75");
-        check("board tree, inOrder()", b.inOrder(), "5 17 21 25 32 50 100 105");
+        check("worksheet tree, inOrder()", printed(() -> w.inOrder()), "15 25 30 35 45 55 65 75");
+        check("board tree, inOrder()", printed(() -> b.inOrder()), "5 17 21 25 32 50 100 105");
 
         System.out.println();
         System.out.println("== Step 2: postOrder ==");
-        check("worksheet tree, postOrder()", w.postOrder(), "15 30 35 25 55 75 65 45");
-        check("board tree, postOrder()", b.postOrder(), "5 21 17 32 25 105 100 50");
+        check("worksheet tree, postOrder()", printed(() -> w.postOrder()), "15 30 35 25 55 75 65 45");
+        check("board tree, postOrder()", printed(() -> b.postOrder()), "5 21 17 32 25 105 100 50");
 
         System.out.println();
         System.out.println("== Step 3: contains ==");

@@ -37,42 +37,45 @@ public class IntBST {
 
     // Given. Pre-order (VLR): visit, left, right. Wednesday's board rule in code.
     // The public preOrder() starts at the root; the private one does the work.
-    // node == null is the stop: an empty side prints nothing.
-    public String preOrder() {
-        return preOrder(root).trim();
+    // node == null is the stop: an empty side prints nothing, so just return.
+    public void preOrder() {
+        preOrder(root);
+        System.out.println();
     }
 
-    private String preOrder(TreeNode node) {
+    private void preOrder(TreeNode node) {
         if (node == null) {
-            return "";
+            return;
         }
-        return node.item + " " + preOrder(node.left) + preOrder(node.right);
+        System.out.print(node.item + " ");
+        preOrder(node.left);
+        preOrder(node.right);
     }
 
     // Step 1: in-order (LVR): left, visit, right.
     // inOrder() is given; write the private inOrder(node) below it.
-    // Copy the private preOrder(node) and change two things:
+    // Copy the body of the private preOrder(node) and change two things:
     //   1. Every preOrder call becomes inOrder.
-    //   2. Move node.item + " " so it sits BETWEEN the left and right calls.
+    //   2. Move the System.out.print line so it sits BETWEEN the left and right calls.
     // On a BST the answer comes out sorted.
-    public String inOrder() {
-        return inOrder(root).trim();
+    public void inOrder() {
+        inOrder(root);
+        System.out.println();
     }
 
-    private String inOrder(TreeNode node) {
+    private void inOrder(TreeNode node) {
         // TODO
-        return "";
     }
 
     // Step 2: post-order (LRV): left, right, visit.
-    // Same as Step 1, but node.item + " " goes LAST, after both calls.
-    public String postOrder() {
-        return postOrder(root).trim();
+    // Same as Step 1, but the System.out.print line goes LAST, after both calls.
+    public void postOrder() {
+        postOrder(root);
+        System.out.println();
     }
 
-    private String postOrder(TreeNode node) {
+    private void postOrder(TreeNode node) {
         // TODO
-        return "";
     }
 
 
