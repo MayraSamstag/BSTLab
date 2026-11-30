@@ -55,16 +55,22 @@ public class BSTLab {
         IntBST b = build(new int[] {50, 25, 100, 17, 32, 105, 5, 21});
         IntBST empty = new IntBST();
 
-        System.out.println("== Given: insert and the three traversals ==");
-        check("worksheet tree, inOrder()", w.inOrder(), "15 25 30 35 45 55 65 75");
+        System.out.println("== Given: insert and preOrder ==");
         check("worksheet tree, preOrder()", w.preOrder(), "45 25 15 35 30 65 55 75");
-        check("worksheet tree, postOrder()", w.postOrder(), "15 30 35 25 55 75 65 45");
-        check("board tree, inOrder()", b.inOrder(), "5 17 21 25 32 50 100 105");
         check("board tree, preOrder()", b.preOrder(), "50 25 17 5 21 32 100 105");
+
+        System.out.println();
+        System.out.println("== Step 1: inOrder ==");
+        check("worksheet tree, inOrder()", w.inOrder(), "15 25 30 35 45 55 65 75");
+        check("board tree, inOrder()", b.inOrder(), "5 17 21 25 32 50 100 105");
+
+        System.out.println();
+        System.out.println("== Step 2: postOrder ==");
+        check("worksheet tree, postOrder()", w.postOrder(), "15 30 35 25 55 75 65 45");
         check("board tree, postOrder()", b.postOrder(), "5 21 17 32 25 105 100 50");
 
         System.out.println();
-        System.out.println("== Step 1: contains ==");
+        System.out.println("== Step 3: contains ==");
         check("worksheet tree, contains(30)", w.contains(30), true);
         check("worksheet tree, contains(45), the root", w.contains(45), true);
         check("worksheet tree, contains(40)", w.contains(40), false);
@@ -72,24 +78,30 @@ public class BSTLab {
         check("empty tree, contains(7)", empty.contains(7), false);
 
         System.out.println();
-        System.out.println("== Step 2: min ==");
+        System.out.println("== Step 4: min ==");
         check("worksheet tree, min()", minOrError(w), "15");
         check("board tree, min()", minOrError(b), "5");
         check("empty tree, min()", minOrError(empty), "IllegalStateException: empty tree");
 
         System.out.println();
-        System.out.println("== Step 3: max ==");
+        System.out.println("== Step 5: max ==");
         check("worksheet tree, max()", maxOrError(w), "75");
         check("board tree, max()", maxOrError(b), "105");
         check("empty tree, max()", maxOrError(empty), "IllegalStateException: empty tree");
 
         System.out.println();
-        System.out.println("== Step 4: size ==");
+        System.out.println("== Step 6: size ==");
         check("worksheet tree, size()", w.size(), 8);
         check("board tree, size()", b.size(), 8);
         check("empty tree, size()", empty.size(), 0);
         IntBST twice = build(new int[] {45, 25, 45, 25});
         check("insert 45, 25, 45, 25, size()", twice.size(), 2);
+
+        System.out.println();
+        System.out.println("== Step 7: sum ==");
+        check("worksheet tree, sum()", w.sum(), 345);
+        check("board tree, sum()", b.sum(), 355);
+        check("empty tree, sum()", empty.sum(), 0);
 
         System.out.println();
         System.out.println(ok + " of " + total + " checks OK");

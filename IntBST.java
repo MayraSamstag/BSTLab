@@ -35,19 +35,9 @@ public class IntBST {
         }
     }
 
-    // Given. In-order (LVR): left, visit, right.
-    public String inOrder() {
-        return inOrder(root).trim();
-    }
-
-    private String inOrder(TreeNode node) {
-        if (node == null) {
-            return "";
-        }
-        return inOrder(node.left) + node.item + " " + inOrder(node.right);
-    }
-
-    // Given. Pre-order (VLR): visit, left, right.
+    // Given. Pre-order (VLR): visit, left, right. Wednesday's board rule in code.
+    // The public preOrder() starts at the root; the private one does the work.
+    // node == null is the stop: an empty side prints nothing.
     public String preOrder() {
         return preOrder(root).trim();
     }
@@ -59,19 +49,34 @@ public class IntBST {
         return node.item + " " + preOrder(node.left) + preOrder(node.right);
     }
 
-    // Given. Post-order (LRV): left, right, visit.
+    // Step 1: in-order (LVR): left, visit, right.
+    // inOrder() is given; write the private inOrder(node) below it.
+    // Copy the private preOrder(node) and change two things:
+    //   1. Every preOrder call becomes inOrder.
+    //   2. Move node.item + " " so it sits BETWEEN the left and right calls.
+    // On a BST the answer comes out sorted.
+    public String inOrder() {
+        return inOrder(root).trim();
+    }
+
+    private String inOrder(TreeNode node) {
+        // TODO
+        return "";
+    }
+
+    // Step 2: post-order (LRV): left, right, visit.
+    // Same as Step 1, but node.item + " " goes LAST, after both calls.
     public String postOrder() {
         return postOrder(root).trim();
     }
 
     private String postOrder(TreeNode node) {
-        if (node == null) {
-            return "";
-        }
-        return postOrder(node.left) + postOrder(node.right) + node.item + " ";
+        // TODO
+        return "";
     }
 
-    // Step 1: contains, with a loop (no recursion).
+
+    // Step 3: contains, with a loop (no recursion).
     // Return true if x is in the tree, false if it is not.
     //   1. Make a variable current and start it at root.
     //   2. Loop while current is not null.
@@ -86,7 +91,7 @@ public class IntBST {
         return false;
     }
 
-    // Step 2: min, the smallest item in the tree.
+    // Step 4: min, the smallest item in the tree.
     //   1. If root is null, throw new IllegalStateException("empty tree");
     //   2. Start current at root.
     //   3. Loop while current.left is not null: move current to current.left.
@@ -96,7 +101,7 @@ public class IntBST {
         return -1;
     }
 
-    // Step 3: max, the biggest item in the tree.
+    // Step 5: max, the biggest item in the tree.
     // Same steps as min, but go right instead of left.
     //   1. If root is null, throw new IllegalStateException("empty tree");
     //   2. Start current at root.
@@ -107,7 +112,7 @@ public class IntBST {
         return -1;
     }
 
-    // Step 4: size, how many items are in the tree.
+    // Step 6: size, how many items are in the tree.
     // A loop cannot do this alone (it can only follow one path), so use
     // recursion, the same shape as inOrder. size() is given; write the
     // private size(node) below it.
@@ -120,6 +125,19 @@ public class IntBST {
     //        + size(node.left)   (everything on the left)
     //        + size(node.right)  (everything on the right).
     private int size(TreeNode node) {
+        // TODO
+        return -1;
+    }
+
+    // Step 7: sum, all the items added up.
+    // Same shape as size, but add node.item instead of 1.
+    //   1. If node is null, return 0.
+    //   2. Otherwise return node.item + sum(node.left) + sum(node.right).
+    public int sum() {
+        return sum(root);
+    }
+
+    private int sum(TreeNode node) {
         // TODO
         return -1;
     }
