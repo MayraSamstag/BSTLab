@@ -9,7 +9,7 @@
 public class IntBST {
     private TreeNode root;
 
-    // Given (read it on the projector). The hand rule from Wednesday, in code.
+    // Given. Insert: start at the root, smaller goes left, bigger goes right.
     public void insert(int x) {
         if (root == null) {
             root = new TreeNode(x);
