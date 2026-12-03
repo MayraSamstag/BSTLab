@@ -1,7 +1,7 @@
 // BST Lab. Change only the methods marked TODO, one step at a time.
 //
-//     javac *.java
-//     java BSTLab
+// javac *.java
+// java BSTLab
 //
 // The rule from Wednesday: start at the root; smaller goes left,
 // bigger goes right; stop at null.
@@ -37,7 +37,7 @@ public class IntBST {
 
     // Given. Pre-order (VLR): visit, left, right. Wednesday's board rule in code.
     // The public preOrder() starts at the root; the private one does the work.
-    // node == null is the stop: an empty side prints nothing, so just return.
+    // Every recursive method needs a stop: an empty side prints nothing, so just return.
     public void preOrder() {
         preOrder(root);
         System.out.println();
@@ -55,8 +55,8 @@ public class IntBST {
     // Step 1: in-order (LVR): left, visit, right.
     // inOrder() is given; write the private inOrder(node) below it.
     // Copy the body of the private preOrder(node) and change two things:
-    //   1. Every preOrder call becomes inOrder.
-    //   2. Move the System.out.print line so it sits BETWEEN the left and right calls.
+    // 1. Every preOrder call becomes inOrder.
+    // 2. Move the System.out.print line so it sits BETWEEN the left and right calls.
     // On a BST the answer comes out sorted.
     public void inOrder() {
         inOrder(root);
@@ -64,55 +64,85 @@ public class IntBST {
     }
 
     private void inOrder(TreeNode node) {
-        // TODO
+        if (node == null) {
+            return;
+        }
+        inOrder(node.left);
+        System.out.print(node.item + " ");
+        inOrder(node.right);
     }
 
     // Step 2: post-order (LRV): left, right, visit.
-    // Same as Step 1, but the System.out.print line goes LAST, after both calls.
+    // Same idea as Step 1, except the System.out.print line goes LAST, after both calls.
     public void postOrder() {
         postOrder(root);
         System.out.println();
     }
 
     private void postOrder(TreeNode node) {
-        // TODO
+        if (node == null) {
+            return;
+        }
+        postOrder(node.left);
+        postOrder(node.right);
+        System.out.print(node.item + " ");
     }
-
 
     // Step 3: contains, with a loop (no recursion).
     // Return true if x is in the tree, false if it is not.
-    //   1. Make a variable current and start it at root.
-    //   2. Loop while current is not null.
-    //   3. Inside the loop:
-    //        - if x equals current.item, return true (found it)
-    //        - if x is smaller, move current to current.left
-    //        - otherwise, move current to current.right
-    //   4. After the loop, return false (you fell off the tree at null).
+    // 1. Make a variable current and start it at root.
+    // 2. Loop while current is not null.
+    // 3. Inside the loop:
+    // - if x equals current.item, return true (found it)
+    // - if x is smaller, move current to current.left
+    // - otherwise, move current to current.right
+    // 4. After the loop, return false (you fell off the tree at null).
     // Hint: it is insert's walk, but you never add a node.
     public boolean contains(int x) {
-        // TODO
+        TreeNode current = root;
+        while (current != null) {
+            if (x == current.item) {
+                return true;
+            } else if (x < current.item) {
+                current = current.left;
+            } else {
+                current = current.right;
+            }
+        }
         return false;
     }
 
     // Step 4: min, the smallest item in the tree.
-    //   1. If root is null, throw new IllegalStateException("empty tree");
-    //   2. Start current at root.
-    //   3. Loop while current.left is not null: move current to current.left.
-    //   4. Return current.item (the node with nothing to its left).
+    // 1. If root is null, throw new IllegalStateException("empty tree");
+    // 2. Make current start at root.
+    // 3. Loop while current.left is not null: move current to current.left.
+    // 4. Return current.item (the node with nothing to its left).
     public int min() {
-        // TODO
-        return -1;
+        if (root == null) {
+            throw new IllegalStateException("empty tree");
+        }
+        TreeNode current = root;
+        while (current.left != null) {
+            current = current.left;
+        }
+        return current.item;
     }
 
     // Step 5: max, the biggest item in the tree.
-    // Same steps as min, but go right instead of left.
-    //   1. If root is null, throw new IllegalStateException("empty tree");
-    //   2. Start current at root.
-    //   3. Loop while current.right is not null: move current to current.right.
-    //   4. Return current.item.
+    // Same idea as min, except go right instead of left.
+    // 1. If root is null, throw new IllegalStateException("empty tree");
+    // 2. Make current start at root.
+    // 3. Loop while current.right is not null: move current to current.right.
+    // 4. Return current.item.
     public int max() {
-        // TODO
-        return -1;
+        if (root == null) {
+            throw new IllegalStateException("empty tree");
+        }
+        TreeNode current = root;
+        while (current.right != null) {
+            current = current.right;
+        }
+        return current.item;
     }
 
     // Step 6: size, how many items are in the tree.
@@ -123,25 +153,25 @@ public class IntBST {
         return size(root);
     }
 
-    //   1. If node is null, return 0 (an empty tree has no items).
-    //   2. Otherwise return 1 (this node)
-    //        + size(node.left)   (everything on the left)
-    //        + size(node.right)  (everything on the right).
     private int size(TreeNode node) {
-        // TODO
-        return -1;
+        if (node == null) {
+            return 0;
+        }
+        return 1 + size(node.left) + size(node.right);
     }
 
-    // Step 7: sum, all the items added up.
-    // Same shape as size, but add node.item instead of 1.
-    //   1. If node is null, return 0.
-    //   2. Otherwise return node.item + sum(node.left) + sum(node.right).
+    // Step 7: sum, add all the items in the tree.
+    // Same idea as size; write both sum() and sum(node).
+    // Empty tree: return 0 (adding 0 changes nothing).
+    // Non-empty: return node.item + sum(node.left) + sum(node.right).
     public int sum() {
         return sum(root);
     }
 
     private int sum(TreeNode node) {
-        // TODO
-        return -1;
+        if (node == null) {
+            return 0;
+        }
+        return node.item + sum(node.left) + sum(node.right);
     }
 }
